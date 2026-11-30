@@ -3,8 +3,8 @@
 # per-commit build tag (main-<shortsha>) on every merge to main and commits; ArgoCD then
 # auto-syncs staging. Do not hand-edit. (Shows a released tag until the next merge.)
 api:
-  tag: main-26fde66
+  tag: main-88d536c
 frontend:
-  tag: main-26fde66
+  tag: main-88d536c
 pipeline2:
-  tag: main-26fde66
+  tag: main-88d536c
