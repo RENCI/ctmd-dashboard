@@ -2,32 +2,45 @@ import {
   ACTIVE, COMPLETED, statusLifecycle, isActive, isCompleted, AMBIGUOUS_STATUSES,
 } from './statusLifecycle'
 
-describe('statusLifecycle', () => {
+describe('statusLifecycle (validated against the 32 live ctmd-stage statuses)', () => {
   it('classifies clearly-active statuses', () => {
     expect(statusLifecycle('Initial Consult in Progress')).toBe(ACTIVE)
     expect(statusLifecycle('Ready for Initial Consultation')).toBe(ACTIVE)
-    expect(statusLifecycle('Approved for Resource(s)')).toBe(ACTIVE)
+    expect(statusLifecycle('Implementation Ongoing')).toBe(ACTIVE)
     expect(statusLifecycle('Implementation Ongoing: Execution Phase')).toBe(ACTIVE)
     expect(statusLifecycle('Resources Pending Award')).toBe(ACTIVE)
-    expect(statusLifecycle('Implementation on Hold')).toBe(ACTIVE)
-    expect(statusLifecycle('Implementation: Planning Grant')).toBe(ACTIVE)
+    expect(statusLifecycle('Initial Consult on Hold')).toBe(ACTIVE)
+    expect(statusLifecycle('Initial Consult Pending: LOS provided')).toBe(ACTIVE)
+    expect(statusLifecycle('Submitted')).toBe(ACTIVE)
+    expect(statusLifecycle('Pending Submission')).toBe(ACTIVE)
+    expect(statusLifecycle('Returned to Investigator')).toBe(ACTIVE)
   })
 
   it('classifies terminal statuses as completed', () => {
     expect(statusLifecycle('Implementation Complete')).toBe(COMPLETED)
     expect(statusLifecycle('Pilot Complete')).toBe(COMPLETED)
     expect(statusLifecycle('Resource(s) Complete')).toBe(COMPLETED)
-    expect(statusLifecycle('Initial Consult Complete: No Further Support Needed')).toBe(COMPLETED)
-    expect(statusLifecycle('Comprehensive Consult Complete')).toBe(COMPLETED)
+    expect(statusLifecycle('No Further Network Support')).toBe(COMPLETED)
+    expect(statusLifecycle('Did Not Receive Funding; No Further Network Support')).toBe(COMPLETED)
+    expect(statusLifecycle('Comprehensive Consult Complete: No Further Support Needed')).toBe(COMPLETED)
     expect(statusLifecycle('Comprehensive Consult Complete: Not Funded (No Further Network Support)')).toBe(COMPLETED)
-    expect(statusLifecycle('Did Not Receive Funding No Further Network Support')).toBe(COMPLETED)
-    expect(statusLifecycle('No Longer Providing Resources - Declined by PI')).toBe(COMPLETED)
   })
 
-  it('treats "Complete" statuses that are still progressing as active (progression wins)', () => {
-    // every AMBIGUOUS_STATUS must resolve to ACTIVE under the current rule
+  it('treats "Not Approved" and withdrawals as completed, not active (real-data regressions)', () => {
+    expect(statusLifecycle('Not Approved')).toBe(COMPLETED)
+    expect(statusLifecycle('Withdrawn by PI')).toBe(COMPLETED)
+    expect(statusLifecycle('Withdrawn by PI post-award')).toBe(COMPLETED)
+  })
+
+  it('keeps "resubmission pending" and still-progressing "Complete" statuses active', () => {
+    expect(statusLifecycle('Pending Re-submission')).toBe(ACTIVE)
+    expect(statusLifecycle('Comprehensive Consult Complete: Not Funded (Resubmission pending)')).toBe(ACTIVE)
+    expect(statusLifecycle('Comprehensive Consult Complete: Grant Submitted (Awaiting Outcome)')).toBe(ACTIVE)
+    expect(statusLifecycle('Initial Consult Complete: Recommended for Resources')).toBe(ACTIVE)
+  })
+
+  it('every AMBIGUOUS_STATUS currently resolves to ACTIVE (the documented default)', () => {
     AMBIGUOUS_STATUSES.forEach((s) => expect(statusLifecycle(s)).toBe(ACTIVE))
-    expect(statusLifecycle('Comprehensive Consult Complete: Funding Awarded TIC/RIC Support Ongoing')).toBe(ACTIVE)
   })
 
   it('defaults unknown / blank statuses to active (in-pipeline)', () => {
@@ -38,9 +51,9 @@ describe('statusLifecycle', () => {
   })
 
   it('isActive / isCompleted mirror the classifier', () => {
-    expect(isActive('Pilot Ongoing: Planning Phase')).toBe(true)
-    expect(isCompleted('Pilot Ongoing: Planning Phase')).toBe(false)
+    expect(isActive('Resources Ongoing')).toBe(true)
+    expect(isCompleted('Resources Ongoing')).toBe(false)
     expect(isCompleted('Pilot Complete')).toBe(true)
-    expect(isActive('Pilot Complete')).toBe(false)
+    expect(isActive('Withdrawn by PI')).toBe(false)
   })
 })
