@@ -9,7 +9,7 @@
 //   - "Submission / Intake"   — pre-consult: submitted / pending / returned / LOS
 //   - "Closed / Not Advanced" — terminal non-advancement: not approved, withdrawn,
 //                               no further support, did not receive funding
-// and folds the bare "Implementation Ongoing" into In Full Implementation.
+// and splits Pilots/Demos out from Full Implementation Studies (per the request slides).
 //
 // PROVISIONAL (WG-confirm): the two new category names and the placement of the
 // terminal resource declines ("No Longer Providing Resources…", "Did Not Receive
@@ -19,7 +19,8 @@ export const CATEGORIES = [
   'Submission / Intake',
   'Initial Consultations',
   'Comprehensive Consults',
-  'In Full Implementation',
+  'Pilots',
+  'Full Implementation Studies',
   'Discrete Resources',
   'Closed / Not Advanced',
   'Other',
@@ -54,15 +55,9 @@ const BY_CATEGORY = {
     'Comprehensive Consult Complete: Not Funded (No Further Network Support)',
     'Comprehensive Consult Complete: Not Funded (Resubmission pending)',
   ],
-  'In Full Implementation': [
-    'Ready for Implementation',
-    'Implementation Ongoing',
-    'Implementation Ongoing: Planning Phase',
-    'Implementation Ongoing: Execution Phase',
-    'Implementation Ongoing: Close Out Phase',
-    'Implementation Complete',
-    'Implementation on Hold',
-    'Implementation: Planning Grant',
+  // Pilots (and Demos) are their own preset per the request slides, separate from
+  // full implementation studies. Demo placement here is WG-confirm.
+  Pilots: [
     'Pilot Ongoing: Planning Phase',
     'Pilot Ongoing: Execution Phase',
     'Pilot Ongoing: Close Out Phase',
@@ -71,6 +66,16 @@ const BY_CATEGORY = {
     'Demo Ongoing',
     'Demo Complete',
     'Demo on Hold',
+  ],
+  'Full Implementation Studies': [
+    'Ready for Implementation',
+    'Implementation Ongoing',
+    'Implementation Ongoing: Planning Phase',
+    'Implementation Ongoing: Execution Phase',
+    'Implementation Ongoing: Close Out Phase',
+    'Implementation Complete',
+    'Implementation on Hold',
+    'Implementation: Planning Grant',
   ],
   'Discrete Resources': [
     'Approved for Resource(s)',

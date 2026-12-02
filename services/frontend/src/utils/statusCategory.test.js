@@ -52,14 +52,17 @@ describe('statusCategory', () => {
     expect(statusCategory('Did Not Receive Funding; No Further Network Support')).toBe('Closed / Not Advanced')
   })
 
-  it('folds bare "Implementation Ongoing" into In Full Implementation', () => {
-    expect(statusCategory('Implementation Ongoing')).toBe('In Full Implementation')
+  it('splits Pilots/Demos out from Full Implementation Studies (per the request slides)', () => {
+    expect(statusCategory('Pilot Complete')).toBe('Pilots')
+    expect(statusCategory('Pilot Ongoing: Execution Phase')).toBe('Pilots')
+    expect(statusCategory('Demo Ongoing')).toBe('Pilots') // Demo grouped with Pilots (WG-confirm)
+    expect(statusCategory('Implementation Ongoing')).toBe('Full Implementation Studies')
+    expect(statusCategory('Implementation Complete')).toBe('Full Implementation Studies')
   })
 
   it('keeps the original consultation-phase placements', () => {
     expect(statusCategory('Ready for Initial Consultation')).toBe('Initial Consultations')
     expect(statusCategory('Comprehensive Consult in Progress')).toBe('Comprehensive Consults')
-    expect(statusCategory('Pilot Complete')).toBe('In Full Implementation')
     expect(statusCategory('Resources Ongoing')).toBe('Discrete Resources')
   })
 
@@ -77,9 +80,11 @@ describe('statusCategory', () => {
     expect(statusesInCategory('Nope')).toEqual([])
   })
 
-  it('exposes the 7 categories in pipeline order', () => {
+  it('exposes the 8 categories in pipeline order', () => {
     expect(CATEGORIES[0]).toBe('Submission / Intake')
     expect(CATEGORIES[CATEGORIES.length - 1]).toBe('Other')
-    expect(CATEGORIES).toHaveLength(7)
+    expect(CATEGORIES).toContain('Pilots')
+    expect(CATEGORIES).toContain('Full Implementation Studies')
+    expect(CATEGORIES).toHaveLength(8)
   })
 })
