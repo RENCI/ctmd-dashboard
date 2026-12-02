@@ -95,14 +95,14 @@
   <div class="eyebrow">CTMD · Q3–Q4 change requests · Working-Group review</div>
   <h1>Proposals by Application Status — enhanced chart</h1>
   <p class="sub">Proposed filters, category presets and colors for the Home dashboard. Prepared for Working-Group review — December 2026.</p>
-  <div class="banner"><strong>This is a design mock with made-up numbers.</strong> The proposals below are synthetic sample data so the controls work offline — they are <em>not</em> real counts. Please judge the layout, filters, category grouping and colors, then answer the questions at the bottom. Toggle your OS light/dark mode and the page follows.</div>
+  <div class="banner"><strong>This is a design mock with made-up numbers.</strong> The proposals below are synthetic sample data so the controls work offline — they are <em>not</em> real counts. Please judge the layout, filters, category grouping and colors. Toggle your OS light/dark mode and the page follows.</div>
 
   <div class="card">
     <div class="card-h"><h2>Filters</h2><p>Cycle, grant year and lifecycle narrow the proposals; presets and status checkboxes choose which rows show.</p></div>
     <div class="filters">
       <div class="fgroup"><div class="flabel">TIN Cycle</div>
         <div class="seg" id="cycleSeg"><button data-v="all" aria-pressed="true">All</button><button data-v="1.0">1.0</button><button data-v="2.0">2.0</button></div>
-        <div style="font-size:11px;color:var(--muted);margin-top:5px;">VUMC RIC proposals split into 1.0 / 2.0 by submission date (illustrative cutoff &mdash; see Q3).</div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px;">VUMC RIC proposals split into 1.0 / 2.0 by submission date (illustrative cutoff; exact value TBD).</div></div>
       <div class="fgroup"><div class="flabel">Grant Year <span class="note">(May 1–Apr 30)</span></div><select id="yearSel"><option value="all">All years</option></select></div>
       <div class="fgroup"><div class="flabel">Lifecycle</div>
         <div class="seg" id="lifeSeg"><button data-v="all" aria-pressed="true">All</button><button data-v="Active">Active</button><button data-v="Completed">Completed</button></div></div>
@@ -118,44 +118,6 @@
     <div class="catkey" id="catkey"></div>
     <div class="legend">Count: Fewer <span class="ramp"></span> More</div>
     <div class="matrix-scroll" id="matrix"></div>
-  </div>
-
-  <h2 style="margin:28px 0 0;">Questions for the Working Group</h2>
-  <p class="sub">Where the source material didn't specify something, we filled in a sensible placeholder so the mock works &mdash; each item below <b>calls that placeholder out explicitly</b> (it's our stand-in, not a decision) alongside the input we need from you. Reply by number.</p>
-
-  <div class="q"><h3><span class="num">1.</span> What counts as "Active" vs "Completed"?</h3>
-    <p class="meta">The change-request doc lists Active and Completed as filter options but doesn't define them. Most statuses are clear; these are the judgment calls.</p>
-    <div class="deflt"><b>Mock default &mdash; currently treated as ACTIVE:</b>
-      <ul>
-        <li>Submitted, Pending Submission, Pending Re-submission (awaiting review)</li>
-        <li>Returned to Investigator (rework)</li>
-        <li>"Comprehensive Consult Complete: Not Funded (Resubmission pending)" (not funded, but actively resubmitting)</li>
-      </ul>
-      Clearly Completed: Not Approved, Withdrawn by PI (and post-award), ...Complete / No Further Support, Did Not Receive Funding.</div>
-    <p class="ask">&rarr; Do any of the "Active" items above belong under Completed instead?</p>
-  </div>
-
-  <div class="q"><h3><span class="num">2.</span> Final category list <span style="font-weight:400">(the doc says categories are "to be brainstormed and provided")</span></h3>
-    <p class="meta">The doc names presets &mdash; Initial Consults, Comprehensive Consults, Pilots, Full Implementation Studies, Resources, etc. &mdash; and leaves the full set open. Our mock maps all 32 live statuses into 8 buckets.</p>
-    <div class="deflt"><b>Mock default &mdash; 8 categories:</b> Submission / Intake &middot; Initial Consultations &middot; Comprehensive Consults &middot; Pilots &middot; Full Implementation Studies &middot; Discrete Resources &middot; Closed / Not Advanced &middot; Other.
-      <ul>
-        <li><b>Two buckets we added</b> (not named in the doc): "Submission / Intake" (Submitted, Pending, Returned, LOS provided) and "Closed / Not Advanced" (Not Approved, Withdrawn, No Further Support, Did Not Receive Funding).</li>
-        <li><b>Demo</b> statuses are grouped with Pilots by default &mdash; the doc names Pilots but not Demo.</li>
-        <li><b>Terminal resource declines</b> ("No Longer Providing Resources - Declined by PI") sit under Closed / Not Advanced, not Discrete Resources.</li>
-      </ul></div>
-    <p class="ask">&rarr; Confirm the final category set, the two added bucket names, where "Demo" belongs, and where the terminal declines go.</p>
-  </div>
-
-  <div class="q"><h3><span class="num">3.</span> Exact submission-date cutoff for splitting VUMC RIC</h3>
-    <p class="meta">Already confirmed: VUMC RIC proposals (which span 2016&ndash;2026) are split into TIN 1.0 vs 2.0 by their submission date. We only need the dividing line.</p>
-    <div class="deflt"><b>Placeholder we chose in lieu of the real value:</b> the mock splits RIC at grant year 2021 (before &rarr; 1.0, otherwise &rarr; 2.0) just so the Cycle filter demonstrates the behavior. This is <b>not</b> a real cutoff &mdash; in the code RIC stays uncategorised until you give us the date.</div>
-    <p class="ask">&rarr; What exact submission date divides VUMC RIC into TIN 1.0 vs 2.0?</p>
-  </div>
-
-  <div class="q"><h3><span class="num">4.</span> Official NCATS names for the cycles</h3>
-    <p class="meta">Every "TIN 1.0 / 2.0" label in this mock is our internal shorthand.</p>
-    <div class="deflt"><b>Placeholder we chose in lieu of the real names:</b> we're showing "TIN 1.0" / "TIN 2.0". The labels are centralised in the code, so switching to NCATS's official naming is a one-line change.</div>
-    <p class="ask">&rarr; What are the official NCATS names for these cycles &mdash; is "TIN 1.0 / 2.0" right, or something else?</p>
   </div>
 
   <footer>CTMD Dashboard · Q3–Q4 change requests · Application Status chart mock · synthetic data · open in any modern browser, no internet required.</footer>
@@ -187,7 +149,7 @@ function lifeOf(s){ if(!s) return 'Active'; if(RESUB.test(s)) return 'Active'; i
 var TIC_CYCLE={'JHU/Tufts TIC':'1.0','Duke/VUMC TIC':'1.0','University of Utah TIC':'1.0','JHU TIC':'2.0','VUMC TIC':'2.0','VUMC RIC':'RIC'};
 var TICS=['JHU/Tufts TIC','Duke/VUMC TIC','University of Utah TIC','JHU TIC','VUMC TIC','VUMC RIC'];
 function cycleOf(t){return TIC_CYCLE[t]||null;}
-var RIC_CUTOFF_YEAR=2021; // ILLUSTRATIVE only -- the real submission-date cutoff is pending (Q3)
+var RIC_CUTOFF_YEAR=2021; // ILLUSTRATIVE only -- the real submission-date cutoff is pending stakeholder input
 function cycleOfProp(p){ if(p.assignToInstitution==='VUMC RIC') return p.grantYear<RIC_CUTOFF_YEAR?'1.0':'2.0'; return TIC_CYCLE[p.assignToInstitution]||null; }
 
 // ---------- Synthetic sample proposals ----------
