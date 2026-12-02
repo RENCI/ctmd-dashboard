@@ -1,47 +1,75 @@
 // Authoritative TIN Cycle <-> TIC mapping. No React deps -> unit-testable (tinCycle.test.js).
 //
-// "TIN Cycle" (1.0 vs 2.0) is NOT a stored field. It is derived from a proposal's
-// TIC assignment (`assignToInstitution`, i.e. the `name.description` of the TIC).
-// This module is the SINGLE source of truth for cycle grouping/filtering across the
-// dashboard, so the status chart, timeline metrics and proposal tab all agree.
+// "TIN Cycle" (1.0 vs 2.0) is NOT stored; it is derived from a proposal's TIC
+// assignment (`assignToInstitution`). This module is the single source of truth so
+// the status chart, timeline metrics and proposal tab all derive cycle the same way.
 //
-// Mapping verified against ctmd-db2 (name.description values + assigned proposal
-// counts: JHU/Tufts 77, Duke/VUMC 82, Utah 87, JHU 76, VUMC 56, VUMC RIC 160).
+// Five TICs map to a FIXED cycle (verified against the change-request doc AND 608 live
+// ctmd-stage proposals). VUMC RIC is special: per stakeholder feedback on CTMD-173
+// (2026-09-01) RIC proposals are split into 1.0 vs 2.0 by a SUBMISSION-DATE cutoff
+// (RIC spans 2016-2026, bridging both eras) -- so RIC's cycle depends on the proposal's
+// `dateSubmitted`, not just its TIC name.
 //
-// OPEN (WG-confirm): VUMC RIC and NCATS are not placed in a numbered cycle here --
-// RIC is a resource/coordination role and NCATS is the funder, not a consult TIC.
-// They are tagged 'RIC' / 'Coordinating' so cycle filters can surface or exclude
-// them explicitly rather than silently dropping them. If the WG decides VUMC RIC
-// belongs to a cycle (it spans 2016-2026, bridging both), change its value below --
-// callers need no change.
+// NEEDS INPUT (CTMD-173, still open):
+//   - RIC_SUBMISSION_CUTOFF is the exact cutoff date -- NOT yet provided by the WG/NCATS.
+//     Until it is set, RIC proposals resolve to CYCLE_RIC (not guessed into a cycle).
+//   - "1.0"/"2.0" are INTERNAL nicknames; the official NCATS nomenclature is pending.
+//     Display strings live in CYCLE_LABELS so renaming is a one-line change.
 
 export const TIN_CYCLE_1 = '1.0'
 export const TIN_CYCLE_2 = '2.0'
-export const CYCLE_RIC = 'RIC'
+export const CYCLE_RIC = 'RIC'            // VUMC RIC before a cutoff/date is known -> not yet placed in a numbered cycle
 export const CYCLE_COORDINATING = 'Coordinating'
 
-// TIC name (assignToInstitution / name.description) -> cycle tag.
+// Provisional display labels -- swap the values for NCATS's official naming once confirmed (CTMD-173).
+export const CYCLE_LABELS = {
+  [TIN_CYCLE_1]: 'TIN 1.0',
+  [TIN_CYCLE_2]: 'TIN 2.0',
+  [CYCLE_RIC]: 'VUMC RIC',
+  [CYCLE_COORDINATING]: 'NCATS (coordinating)',
+}
+
+// Exact submission-date cutoff that splits VUMC RIC 1.0 vs 2.0 (proposals submitted
+// BEFORE it are 1.0, on/after are 2.0). NEEDS INPUT (CTMD-173): set to an ISO date
+// string (e.g. '2021-07-01') when the WG/NCATS confirms it. null = unknown.
+export const RIC_SUBMISSION_CUTOFF = null
+
+const RIC_TIC = 'VUMC RIC'
+
+// Fixed TIC -> cycle for the five non-RIC TICs. RIC is date-dependent (see cycleOfProposal).
 export const TIC_CYCLE = {
   'JHU/Tufts TIC': TIN_CYCLE_1,
   'Duke/VUMC TIC': TIN_CYCLE_1,
   'University of Utah TIC': TIN_CYCLE_1,
   'JHU TIC': TIN_CYCLE_2,
   'VUMC TIC': TIN_CYCLE_2,
-  'VUMC RIC': CYCLE_RIC,
+  [RIC_TIC]: CYCLE_RIC,
   NCATS: CYCLE_COORDINATING,
 }
 
 // The numbered cycles offered as comparison groups in the UI, in order.
 export const TIN_CYCLES = [TIN_CYCLE_1, TIN_CYCLE_2]
 
-// Cycle tag for a TIC name (null if the TIC is unknown / unmapped).
+// Cycle tag for a TIC NAME alone. RIC -> CYCLE_RIC because its numbered cycle needs a
+// proposal date; unknown TIC -> null.
 export const cycleOfTic = (tic) => (tic && TIC_CYCLE[tic]) || null
 
-// Cycle tag for a proposal, derived from its TIC assignment.
-export const cycleOfProposal = (p) => (p ? cycleOfTic(p.assignToInstitution) : null)
+// Cycle tag for a PROPOSAL. VUMC RIC is split 1.0/2.0 by the submission-date cutoff
+// when one is known; otherwise RIC stays CYCLE_RIC. Pass an explicit `cutoff` (ISO
+// string) to override the module default (e.g. once the WG provides it via config).
+export const cycleOfProposal = (p, cutoff = RIC_SUBMISSION_CUTOFF) => {
+  if (!p) return null
+  const tic = p.assignToInstitution
+  if (tic === RIC_TIC) {
+    const submitted = p.dateSubmitted
+    if (!cutoff || !submitted) return CYCLE_RIC
+    return new Date(submitted) < new Date(cutoff) ? TIN_CYCLE_1 : TIN_CYCLE_2
+  }
+  return cycleOfTic(tic)
+}
 
-// TIC names belonging to `cycle`. When `ticNames` (an ordered list of the TICs
-// actually present) is given, the result is intersected with and ordered by it.
+// TIC names whose FIXED cycle is `cycle` (excludes RIC, which is per-proposal). When
+// `ticNames` is given, the result is intersected with and ordered by it.
 export const ticsInCycle = (cycle, ticNames = null) => {
   const inCycle = Object.keys(TIC_CYCLE).filter((t) => TIC_CYCLE[t] === cycle)
   if (!ticNames) return inCycle
@@ -49,6 +77,6 @@ export const ticsInCycle = (cycle, ticNames = null) => {
   return (ticNames || []).filter((t) => set.has(t))
 }
 
-// Proposals whose TIC falls in `cycle`.
-export const proposalsInCycle = (proposals, cycle) =>
-  (proposals || []).filter((p) => cycleOfProposal(p) === cycle)
+// Proposals whose DERIVED cycle is `cycle` (RIC split by `cutoff`).
+export const proposalsInCycle = (proposals, cycle, cutoff = RIC_SUBMISSION_CUTOFF) =>
+  (proposals || []).filter((p) => cycleOfProposal(p, cutoff) === cycle)

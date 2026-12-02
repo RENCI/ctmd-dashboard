@@ -1,6 +1,7 @@
 import {
   TIN_CYCLE_1, TIN_CYCLE_2, CYCLE_RIC, CYCLE_COORDINATING, TIN_CYCLES,
   cycleOfTic, cycleOfProposal, ticsInCycle, proposalsInCycle,
+  CYCLE_LABELS, RIC_SUBMISSION_CUTOFF,
 } from './tinCycle'
 
 describe('cycleOfTic', () => {
@@ -57,6 +58,39 @@ describe('proposalsInCycle', () => {
   })
   it('handles empty / nullish input', () => {
     expect(proposalsInCycle(null, TIN_CYCLE_1)).toEqual([])
+  })
+})
+
+describe('cycleOfProposal — VUMC RIC submission-date split (CTMD-173, confirmed)', () => {
+  const cutoff = '2021-07-01'
+  it('splits RIC into 1.0 / 2.0 by the submission-date cutoff when one is provided', () => {
+    expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2018-03-01' }, cutoff)).toBe(TIN_CYCLE_1)
+    expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2023-09-01' }, cutoff)).toBe(TIN_CYCLE_2)
+  })
+  it('leaves RIC as CYCLE_RIC when the cutoff is unknown or the date is missing', () => {
+    expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2018-03-01' }, null)).toBe(CYCLE_RIC)
+    expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC' }, cutoff)).toBe(CYCLE_RIC)
+  })
+  it('does not change the fixed-cycle TICs regardless of date', () => {
+    expect(cycleOfProposal({ assignToInstitution: 'JHU/Tufts TIC', dateSubmitted: '2024-01-01' }, cutoff)).toBe(TIN_CYCLE_1)
+  })
+  it('proposalsInCycle honours the cutoff for RIC', () => {
+    const ps = [
+      { assignToInstitution: 'VUMC RIC', dateSubmitted: '2017-01-01' },
+      { assignToInstitution: 'VUMC RIC', dateSubmitted: '2024-01-01' },
+    ]
+    expect(proposalsInCycle(ps, TIN_CYCLE_1, cutoff)).toHaveLength(1)
+    expect(proposalsInCycle(ps, TIN_CYCLE_2, cutoff)).toHaveLength(1)
+  })
+})
+
+describe('pending-input constants (CTMD-173)', () => {
+  it('ships the cutoff as null until the WG provides it', () => {
+    expect(RIC_SUBMISSION_CUTOFF).toBeNull()
+  })
+  it('centralises provisional cycle display labels for later NCATS renaming', () => {
+    expect(CYCLE_LABELS[TIN_CYCLE_1]).toBeTruthy()
+    expect(CYCLE_LABELS[TIN_CYCLE_2]).toBeTruthy()
   })
 })
 
