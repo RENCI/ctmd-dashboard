@@ -122,39 +122,27 @@
   <h2 style="margin:28px 0 0;">Questions for the Working Group</h2>
   <p class="sub">Each item lists the default we've built into the mock and the decision we need from you. Reply by number.</p>
 
-  <div class="q"><h3><span class="num">1.</span> TIN Cycle membership for VUMC RIC</h3>
-    <p class="meta">"TIN Cycle" (1.0 / 2.0) isn't stored — we derive it from the TIC a proposal is assigned to.</p>
-    <div class="deflt"><b>Mock default:</b> the five TICs map to cycles (1.0 = JHU/Tufts, Duke/VUMC, Utah; 2.0 = JHU, VUMC). <b>VUMC RIC (162 proposals, spanning 2016–2026) is kept separate as "RIC," outside 1.0/2.0.</b> NCATS is the funder and never appears as an assignment.</div>
-    <p class="ask">→ Should VUMC RIC be folded into a cycle, split by a date cutoff, or stay separate as its own "RIC" group?</p>
-  </div>
-
-  <div class="q"><h3><span class="num">2.</span> What counts as "Active" vs "Completed"?</h3>
-    <p class="meta">The Lifecycle filter splits proposals into Active (still in the pipeline) vs Completed (no further network work). Most statuses are clear; these are the judgment calls.</p>
-    <div class="deflt"><b>Mock default — currently treated as ACTIVE:</b>
+  <div class="q"><h3><span class="num">1.</span> What counts as "Active" vs "Completed"?</h3>
+    <p class="meta">The change-request doc lists Active and Completed as filter options but doesn't define them. Most statuses are clear; these are the judgment calls.</p>
+    <div class="deflt"><b>Mock default &mdash; currently treated as ACTIVE:</b>
       <ul>
         <li>Submitted, Pending Submission, Pending Re-submission (awaiting review)</li>
         <li>Returned to Investigator (rework)</li>
         <li>"Comprehensive Consult Complete: Not Funded (Resubmission pending)" (not funded, but actively resubmitting)</li>
       </ul>
-      Clearly Completed: Not Approved, Withdrawn by PI (and post-award), …Complete / No Further Support, Did Not Receive Funding.</div>
-    <p class="ask">→ Do any of the "Active" items above belong under Completed instead?</p>
+      Clearly Completed: Not Approved, Withdrawn by PI (and post-award), ...Complete / No Further Support, Did Not Receive Funding.</div>
+    <p class="ask">&rarr; Do any of the "Active" items above belong under Completed instead?</p>
   </div>
 
-  <div class="q"><h3><span class="num">3.</span> Category grouping &amp; the two new buckets</h3>
-    <p class="meta">Presets group the 32 statuses. We reused the five consultation phases and added two buckets for statuses that had no home.</p>
-    <div class="deflt"><b>Mock default — 8 categories:</b> Submission / Intake · Initial Consultations · Comprehensive Consults · Pilots · Full Implementation Studies · Discrete Resources · Closed / Not Advanced · Other.
+  <div class="q"><h3><span class="num">2.</span> Final category list <span style="font-weight:400">(the doc says categories are "to be brainstormed and provided")</span></h3>
+    <p class="meta">The doc names presets &mdash; Initial Consults, Comprehensive Consults, Pilots, Full Implementation Studies, Resources, etc. &mdash; and leaves the full set open. Our mock maps all 32 live statuses into 8 buckets.</p>
+    <div class="deflt"><b>Mock default &mdash; 8 categories:</b> Submission / Intake &middot; Initial Consultations &middot; Comprehensive Consults &middot; Pilots &middot; Full Implementation Studies &middot; Discrete Resources &middot; Closed / Not Advanced &middot; Other.
       <ul>
-        <li><b>New names to confirm:</b> "Submission / Intake" and "Closed / Not Advanced."</li>
-        <li><b>Pilots</b> are split out as their own preset per the request slides (the mock now shows this, separate from Full Implementation Studies). <b>Demo</b> statuses are grouped with Pilots by default — confirm that's where they belong.</li>
-        <li><b>Terminal resource declines</b> ("No Longer Providing Resources – Declined by PI", "Did Not Receive Funding") are placed under <b>Closed / Not Advanced</b>, not Discrete Resources.</li>
+        <li><b>Two buckets we added</b> (not named in the doc): "Submission / Intake" (Submitted, Pending, Returned, LOS provided) and "Closed / Not Advanced" (Not Approved, Withdrawn, No Further Support, Did Not Receive Funding).</li>
+        <li><b>Demo</b> statuses are grouped with Pilots by default &mdash; the doc names Pilots but not Demo.</li>
+        <li><b>Terminal resource declines</b> ("No Longer Providing Resources - Declined by PI") sit under Closed / Not Advanced, not Discrete Resources.</li>
       </ul></div>
-    <p class="ask">→ Confirm the names, where "Demo" statuses belong, and where the terminal declines belong.</p>
-  </div>
-
-  <div class="q"><h3><span class="num">4.</span> Default view &amp; the comparison panels</h3>
-    <p class="meta">How should the chart open, and how far do we take side-by-side comparison?</p>
-    <div class="deflt"><b>Mock default:</b> opens with everything shown (all TICs, all statuses). A later phase can add <b>N side-by-side panels</b> (e.g. Cycle 1 vs Cycle 2), each independently filtered — not in this first version.</div>
-    <p class="ask">→ Is "show everything by default" right, or should it open pre-filtered (e.g. Active only)? And is the side-by-side comparison a priority for the next phase?</p>
+    <p class="ask">&rarr; Confirm the final category set, the two added bucket names, where "Demo" belongs, and where the terminal declines go.</p>
   </div>
 
   <footer>CTMD Dashboard · Q3–Q4 change requests · Application Status chart mock · synthetic data · open in any modern browser, no internet required.</footer>
