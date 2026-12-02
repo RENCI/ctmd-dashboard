@@ -86,7 +86,6 @@ const BY_CATEGORY = {
     'Withdrawn by PI post-award',
     'No Further Network Support',
     'Did Not Receive Funding; No Further Network Support',
-    'Did Not Receive Funding No Further Network Support',
     'No Longer Providing Resources - Declined by PI',
   ],
 }
