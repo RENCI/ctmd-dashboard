@@ -13,18 +13,18 @@
 // NEEDS INPUT (CTMD-173, still open):
 //   - RIC_SUBMISSION_CUTOFF is the exact cutoff date -- NOT yet provided by the WG/NCATS.
 //     Until it is set, RIC proposals resolve to CYCLE_RIC (not guessed into a cycle).
-//   - "1.0"/"2.0" are INTERNAL nicknames; the official NCATS nomenclature is pending.
-//     Display strings live in CYCLE_LABELS so renaming is a one-line change.
+//   - Display naming is CONFIRMED "TIN Cycle 1" / "TIN Cycle 2" (CTMD-173 WG feedback);
+//     internal tokens stay "1.0"/"2.0" and CYCLE_LABELS maps them for display.
 
 export const TIN_CYCLE_1 = '1.0'
 export const TIN_CYCLE_2 = '2.0'
 export const CYCLE_RIC = 'RIC'            // VUMC RIC before a cutoff/date is known -> not yet placed in a numbered cycle
 export const CYCLE_COORDINATING = 'Coordinating'
 
-// Provisional display labels -- swap the values for NCATS's official naming once confirmed (CTMD-173).
+// Display labels. WG-confirmed naming is "TIN Cycle 1" / "TIN Cycle 2" (CTMD-173 feedback).
 export const CYCLE_LABELS = {
-  [TIN_CYCLE_1]: 'TIN 1.0',
-  [TIN_CYCLE_2]: 'TIN 2.0',
+  [TIN_CYCLE_1]: 'TIN Cycle 1',
+  [TIN_CYCLE_2]: 'TIN Cycle 2',
   [CYCLE_RIC]: 'VUMC RIC',
   [CYCLE_COORDINATING]: 'NCATS (coordinating)',
 }

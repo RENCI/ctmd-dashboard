@@ -88,9 +88,9 @@ describe('pending-input constants (CTMD-173)', () => {
   it('ships the cutoff as null until the WG provides it', () => {
     expect(RIC_SUBMISSION_CUTOFF).toBeNull()
   })
-  it('centralises provisional cycle display labels for later NCATS renaming', () => {
-    expect(CYCLE_LABELS[TIN_CYCLE_1]).toBeTruthy()
-    expect(CYCLE_LABELS[TIN_CYCLE_2]).toBeTruthy()
+  it('uses the WG-confirmed cycle display names "TIN Cycle 1 / 2"', () => {
+    expect(CYCLE_LABELS[TIN_CYCLE_1]).toBe('TIN Cycle 1')
+    expect(CYCLE_LABELS[TIN_CYCLE_2]).toBe('TIN Cycle 2')
   })
 })
 
