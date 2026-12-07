@@ -13,7 +13,12 @@ describe('statusLifecycle (validated against the 32 live ctmd-stage statuses)', 
     expect(statusLifecycle('Initial Consult Pending: LOS provided')).toBe(ACTIVE)
     expect(statusLifecycle('Submitted')).toBe(ACTIVE)
     expect(statusLifecycle('Pending Submission')).toBe(ACTIVE)
-    expect(statusLifecycle('Returned to Investigator')).toBe(ACTIVE)
+  })
+
+  it('reclassifies "Returned to Investigator" to COMPLETED (WG CTMD-173/174, 2026-12-07)', () => {
+    expect(statusLifecycle('Returned to Investigator')).toBe(COMPLETED)
+    expect(isCompleted('Returned to Investigator')).toBe(true)
+    expect(isActive('Returned to Investigator')).toBe(false)
   })
 
   it('classifies terminal statuses as completed', () => {

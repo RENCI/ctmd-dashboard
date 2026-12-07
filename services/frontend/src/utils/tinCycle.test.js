@@ -67,6 +67,11 @@ describe('cycleOfProposal — VUMC RIC submission-date split (CTMD-173, confirme
     expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2018-03-01' }, cutoff)).toBe(TIN_CYCLE_1)
     expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2023-09-01' }, cutoff)).toBe(TIN_CYCLE_2)
   })
+  it('splits RIC by the WG-confirmed module default (2023-05-01) with no cutoff arg', () => {
+    // Boundary: the day before is Cycle 1; the cutoff day itself (on/after) is Cycle 2.
+    expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2023-04-30' })).toBe(TIN_CYCLE_1)
+    expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2023-05-01' })).toBe(TIN_CYCLE_2)
+  })
   it('leaves RIC as CYCLE_RIC when the cutoff is unknown or the date is missing', () => {
     expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC', dateSubmitted: '2018-03-01' }, null)).toBe(CYCLE_RIC)
     expect(cycleOfProposal({ assignToInstitution: 'VUMC RIC' }, cutoff)).toBe(CYCLE_RIC)
@@ -84,9 +89,9 @@ describe('cycleOfProposal — VUMC RIC submission-date split (CTMD-173, confirme
   })
 })
 
-describe('pending-input constants (CTMD-173)', () => {
-  it('ships the cutoff as null until the WG provides it', () => {
-    expect(RIC_SUBMISSION_CUTOFF).toBeNull()
+describe('WG-confirmed constants (CTMD-173/174, 2026-12-07)', () => {
+  it('ships the WG-confirmed RIC submission-date cutoff (2023-05-01)', () => {
+    expect(RIC_SUBMISSION_CUTOFF).toBe('2023-05-01')
   })
   it('uses the WG-confirmed cycle display names "TIN Cycle 1 / 2"', () => {
     expect(CYCLE_LABELS[TIN_CYCLE_1]).toBe('TIN Cycle 1')

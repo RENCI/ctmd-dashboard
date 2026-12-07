@@ -11,9 +11,11 @@
 //                               no further support, did not receive funding
 // and splits Pilots/Demos out from Full Implementation Studies (per the request slides).
 //
-// PROVISIONAL (WG-confirm): the two new category names and the placement of the
-// terminal resource declines ("No Longer Providing Resources…", "Did Not Receive
-// Funding…") are a Working-Group call. New/unknown statuses fall back to "Other".
+// WG-CONFIRMED (CTMD-173/174, 2026-12-07): the two new category names
+// ("Submission / Intake", "Closed / Not Advanced"), grouping the Demo statuses with
+// Pilots, and placing the terminal resource declines ("No Longer Providing
+// Resources…", "Did Not Receive Funding…") under "Closed / Not Advanced" were all
+// confirmed by the Working Group. New/unknown statuses fall back to "Other".
 
 export const CATEGORIES = [
   'Submission / Intake',
@@ -56,7 +58,7 @@ const BY_CATEGORY = {
     'Comprehensive Consult Complete: Not Funded (Resubmission pending)',
   ],
   // Pilots (and Demos) are their own preset per the request slides, separate from
-  // full implementation studies. Demo placement here is WG-confirm.
+  // full implementation studies. Demo grouped with Pilots (WG-confirmed 2026-12-07).
   Pilots: [
     'Pilot Ongoing: Planning Phase',
     'Pilot Ongoing: Execution Phase',

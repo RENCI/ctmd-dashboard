@@ -10,11 +10,12 @@
 // (RIC spans 2016-2026, bridging both eras) -- so RIC's cycle depends on the proposal's
 // `dateSubmitted`, not just its TIC name.
 //
-// NEEDS INPUT (CTMD-173, still open):
-//   - RIC_SUBMISSION_CUTOFF is the exact cutoff date -- NOT yet provided by the WG/NCATS.
-//     Until it is set, RIC proposals resolve to CYCLE_RIC (not guessed into a cycle).
-//   - Display naming is CONFIRMED "TIN Cycle 1" / "TIN Cycle 2" (CTMD-173 WG feedback);
-//     internal tokens stay "1.0"/"2.0" and CYCLE_LABELS maps them for display.
+// WG-CONFIRMED (CTMD-173/174, 2026-12-07):
+//   - RIC_SUBMISSION_CUTOFF = 2023-05-01. TIN 2.0 (Cycle 2) awards began 2023-05-01,
+//     so VUMC RIC proposals submitted BEFORE that date are Cycle 1, and those
+//     submitted on/after it are Cycle 2.
+//   - Display naming is "TIN Cycle 1" / "TIN Cycle 2"; internal tokens stay
+//     "1.0"/"2.0" and CYCLE_LABELS maps them for display.
 
 export const TIN_CYCLE_1 = '1.0'
 export const TIN_CYCLE_2 = '2.0'
@@ -30,9 +31,9 @@ export const CYCLE_LABELS = {
 }
 
 // Exact submission-date cutoff that splits VUMC RIC 1.0 vs 2.0 (proposals submitted
-// BEFORE it are 1.0, on/after are 2.0). NEEDS INPUT (CTMD-173): set to an ISO date
-// string (e.g. '2021-07-01') when the WG/NCATS confirms it. null = unknown.
-export const RIC_SUBMISSION_CUTOFF = null
+// BEFORE it are 1.0, on/after are 2.0). WG-confirmed (CTMD-173/174, 2026-12-07):
+// TIN 2.0 awards began 2023-05-01.
+export const RIC_SUBMISSION_CUTOFF = '2023-05-01'
 
 const RIC_TIC = 'VUMC RIC'
 
