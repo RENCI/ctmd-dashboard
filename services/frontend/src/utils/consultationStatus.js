@@ -52,7 +52,7 @@ export const consultationGroup = (status) => {
       return 'In Full Implementation'
     case 'Approved for Resource(s)':
     case 'Approved for Resource(s) Pending Receipt of Funding':
-    case 'Did Not Receive Funding No Further Network Support':
+    case 'Did Not Receive Funding; No Further Network Support':
     case 'Resources Ongoing':
     case 'Resources Complete':
     case 'Resources Pending Award':
