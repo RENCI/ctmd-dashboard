@@ -138,9 +138,10 @@ jobs:
           SHA: ${{ steps.src.outputs.sha }}
         run: |
           set -euo pipefail
-          git tag -a "${V}" "${SHA}" -m "Release ${V}"
-          git push origin "${V}"
-          gh release create "${V}" -t "${V}" --generate-notes --latest
+          # Create the tag + release in one gh call: --target makes the tag server-side at
+          # ${SHA}, so the step needs no local git identity (the bare runner has none — a
+          # `git tag -a` here failed with "empty ident name" and skipped the prod write).
+          gh release create "${V}" --target "${SHA}" -t "${V}" --generate-notes --latest
 
       # Cutting a release is the decision to ship: write the version into the PROD overlay
       # and commit → ArgoCD's `ctmd-prod` app syncs prod to ${V}. (Re-deploying or rolling
