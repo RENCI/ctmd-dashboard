@@ -3,6 +3,14 @@
 GitOps CD for the `ctmd-dashboard` Helm chart. **`main` is the source of truth**: a version
 reaching a cluster is an auditable git commit, and ArgoCD reconciles the rest.
 
+> **Status (2026-12-09): both environments are LIVE under ArgoCD.** `ctmd-staging` (auto-sync)
+> and `ctmd-prod` (auto-sync on the Action's commit; `selfHeal`/`prune` OFF) are both
+> Synced + Healthy. The egress blocker below is resolved — `ctmd` now reaches github.com.
+> Each namespace runs its own self-hosted ArgoCD instance (`gitops/bootstrap/`). Prod was
+> adopted with no data risk: images already matched (v3.1.45) and the only runtime change
+> was pipeline2 moving its REDCap token from an inline value to the pre-provisioned
+> `pipeline2-redcap` Secret (one pipeline2 restart; DB + PVCs never touched).
+
 ## Flow
 
 Build once, promote the same artifact. A merge delivers to staging automatically; cutting
@@ -58,6 +66,7 @@ button exists only to roll back to or redeploy a different existing version.
 | `gitops/apps/ctmd-staging.yaml` | ArgoCD Application → `ctmd-stage` (auto-sync) |
 | `gitops/apps/ctmd-prod.yaml` | ArgoCD Application → `ctmd` (auto-sync, selfHeal off) |
 | `gitops/bootstrap/argocd-instance.yaml` | Self-hosted ArgoCD instance (OpenShift GitOps operator) for `ctmd-stage` |
+| `gitops/bootstrap/argocd-instance-prod.yaml` | Self-hosted ArgoCD instance for `ctmd` (prod); same spec, namespace `ctmd` |
 | `helm-charts/ctmd-dashboard/values-staging.yaml` | staging overlay (dev mode, ASHE Route) |
 | `helm-charts/ctmd-dashboard/values-prod.yaml` | prod overlay (captured from live release) |
 | `helm-charts/ctmd-dashboard/env/staging-images.yaml` | staging image tags (CI-written) |
