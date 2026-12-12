@@ -1,6 +1,6 @@
 # Build environment
 ###################
-FROM node:24.22.3-alpine AS builder
+FROM node:26.13.1-alpine AS builder
 
 # Create and set working directory
 RUN mkdir /src
@@ -27,7 +27,7 @@ RUN npm run build
 # CVE-2026-123007 — an HTTP/2 integer underflow leading to RCE, affecting nginx
 # mainline 1.31.0-1.31.8, fixed in 1.31.9. (Our config does not enable http2, so
 # we are not believed exposed, but this keeps the base image on the patched release.)
-FROM nginx:1.31.9-alpine
+FROM nginx:1.31.10-alpine
 ARG BUILD_DATE
 ARG BUILD_REF
 # This can be used for sanity checking images

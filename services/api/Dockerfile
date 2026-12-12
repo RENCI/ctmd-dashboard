@@ -1,4 +1,4 @@
-FROM node:24.22.3-bookworm-slim
+FROM node:26.14.0-bookworm-slim
 
 ARG BUILD_DATE
 ARG BUILD_REF
