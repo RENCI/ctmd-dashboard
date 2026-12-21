@@ -1,4 +1,4 @@
-import React, { Fragment, useContext, useEffect, useState } from 'react'
+import React, { Fragment, useContext, useEffect, useRef, useState } from 'react'
 import { makeStyles } from '@material-ui/styles'
 import axios from 'axios'
 import { scaleLinear } from 'd3-scale'
@@ -9,6 +9,7 @@ import { StoreContext } from '../../contexts/StoreContext'
 import { Grid, Card, CardHeader, CardContent, Input, InputLabel, Slider, Box } from '@material-ui/core'
 import { Title, Paragraph } from '../../components/Typography'
 import { CircularLoader } from '../../components/Progress/Progress'
+import { ChartExportButton } from '../../components/Charts'
 import { SitesTable } from '../../components/Tables'
 import StudyEnrollment from '../../components/Visualizations/StudyEnrollmentContainer'
 import { StudyDemographics } from '../../components/Visualizations/StudyDemographics'
@@ -90,6 +91,9 @@ export const StudyReportPage = (props) => {
   const [maxEnrollmentRate, setMaxEnrollmentRate] = useState(2)
   const [initialParticipatingSiteCount, setInitialParticipatingSiteCount] = useState(null)
   const { isPLAdmin } = useContext(AuthContext)
+  const enrollmentRef = useRef(null)
+  const demographicsRef = useRef(null)
+  const contributionRef = useRef(null)
 
   useEffect(() => {
     if (proposals) {
@@ -247,13 +251,13 @@ export const StudyReportPage = (props) => {
           </Grid>
 
           <Grid item xs={11}>
-            <Card>
-              <CardHeader title="Enrollment Information" />
+            <Card ref={ enrollmentRef }>
+              <CardHeader title="Enrollment Information" action={ <ChartExportButton targetRef={ enrollmentRef } filename="study-enrollment" /> } />
               <CardContent>
                 {studyEnrollmentData && studyEnrollmentData.length > 0 ? (
                   <Fragment>
                     <StudyEnrollment study={study || null} sites={studySites || null} enrollmentRate={enrollmentRate} />
-                    <Box mt={3}>
+                    <Box mt={3} data-export-ignore="true">
                       <Grid container spacing={6} justify="flex-end">
                         <Grid item xs={5}>
                           <Slider
@@ -311,8 +315,8 @@ export const StudyReportPage = (props) => {
           </Grid>
 
           <Grid item xs={11}>
-            <Card>
-              <CardHeader title="Patient Demographics" subheader="Enrollment by ethnicity/race and sex (NIH categories)" />
+            <Card ref={ demographicsRef }>
+              <CardHeader title="Patient Demographics" subheader="Enrollment by ethnicity/race and sex (NIH categories)" action={ <ChartExportButton targetRef={ demographicsRef } filename="study-demographics" /> } />
               <CardContent>
                 {studyDemographics && studyDemographics.length > 0 ? (
                   <StudyDemographics demographics={studyDemographics[0]} />
@@ -328,8 +332,8 @@ export const StudyReportPage = (props) => {
           </Grid>
 
           <Grid item xs={11}>
-            <Card>
-              <CardHeader title="Site Contribution" subheader="Enrollment by site vs. the study goal" />
+            <Card ref={ contributionRef }>
+              <CardHeader title="Site Contribution" subheader="Enrollment by site vs. the study goal" action={ <ChartExportButton targetRef={ contributionRef } filename="study-site-contribution" /> } />
               <CardContent>
                 {studySites && studySites.length > 0 ? (
                   <SiteContribution

@@ -97,6 +97,7 @@ export const ProposalsByMonthChart = props => {
     return (
         <Widget
             title={ `Submissions by Month` }
+            exportFilename="submissions-by-month"
             subtitle={ `${ startLabel } to ${ endLabel }` }
             action={
                 <div>

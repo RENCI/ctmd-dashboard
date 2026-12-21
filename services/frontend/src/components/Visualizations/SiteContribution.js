@@ -41,7 +41,7 @@ export const SiteContribution = ({ sites, enrollmentGoal }) => {
     const total = ringTotals(ringData).total
     return (
       <Box>
-        <Box display="flex" alignItems="center" justifyContent="space-between" flexWrap="wrap" style={{ gap: 8 }}>
+        <Box display="flex" alignItems="center" justifyContent="space-between" flexWrap="wrap" style={{ gap: 8 }} data-export-ignore="true">
           <Button size="small" onClick={ () => setSelected(null) }>&larr; All sites</Button>
           <ToggleButtonGroup value={ axis } exclusive size="small" onChange={ (event, value) => value && setAxis(value) }>
             <ToggleButton value="race">Race</ToggleButton>
