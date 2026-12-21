@@ -1,5 +1,6 @@
 import {
   grantYearOf, grantYearsPresent, statusesPresent, filterProposals,
+  phasesPresent, fundingStatusesPresent, approvalFundingStatusesPresent, resourcesPresent,
 } from './statusChartFilters'
 
 describe('grantYearOf (May 1 - Apr 30)', () => {
@@ -73,5 +74,67 @@ describe('filterProposals', () => {
   })
   it('combines filters (AND)', () => {
     expect(filterProposals(data, { cycle: '2.0', lifecycle: 'Active' })).toHaveLength(2)
+  })
+})
+
+describe('extra dimensions: present-helpers', () => {
+  const data = [
+    { phase: 'Phase 3', fundingStatus: 'Funded', fundingStatusWhenApproved: 'Funded', requestedServices: ['Single IRB', 'Recruitment Plan'], approvedServices: ['Single IRB'] },
+    { phase: 'Phase 3', fundingStatus: 'In Progress', fundingStatusWhenApproved: null, requestedServices: ['Single IRB'], approvedServices: [] },
+    { phase: 'N/A', fundingStatus: 'Funded', fundingStatusWhenApproved: 'Not Funded', requestedServices: ['Recruitment Plan'], approvedServices: ['Other'] },
+    { phase: null, fundingStatus: '', fundingStatusWhenApproved: undefined, requestedServices: [], approvedServices: null },
+  ]
+  it('phasesPresent drops null/empty, orders count desc then alpha', () => {
+    expect(phasesPresent(data)).toEqual(['Phase 3', 'N/A'])
+  })
+  it('fundingStatusesPresent drops empties', () => {
+    expect(fundingStatusesPresent(data)).toEqual(['Funded', 'In Progress'])
+  })
+  it('approvalFundingStatusesPresent ignores null/undefined', () => {
+    expect(approvalFundingStatusesPresent(data)).toEqual(['Funded', 'Not Funded'])
+  })
+  it('resourcesPresent(requested) unions arrays, count desc then alpha', () => {
+    // Single IRB and Recruitment Plan both appear twice -> tie broken alphabetically.
+    expect(resourcesPresent(data, 'requested')).toEqual(['Recruitment Plan', 'Single IRB'])
+  })
+  it('resourcesPresent(approved) reads approvedServices and tolerates null', () => {
+    expect(resourcesPresent(data, 'approved')).toEqual(['Other', 'Single IRB'])
+  })
+  it('resourcesPresent defaults to requested', () => {
+    expect(resourcesPresent(data)).toEqual(resourcesPresent(data, 'requested'))
+  })
+})
+
+describe('filterProposals: extra dimensions', () => {
+  const data = [
+    { proposalStatus: 'A', phase: 'Phase 3', fundingStatus: 'Funded', fundingStatusWhenApproved: 'Funded', requestedServices: ['Single IRB', 'Recruitment Plan'], approvedServices: ['Single IRB'] },
+    { proposalStatus: 'B', phase: 'Phase 1', fundingStatus: 'In Progress', fundingStatusWhenApproved: null, requestedServices: ['Single IRB'], approvedServices: [] },
+    { proposalStatus: 'C', phase: 'N/A', fundingStatus: 'Funded', fundingStatusWhenApproved: 'Not Funded', requestedServices: ['Recruitment Plan'], approvedServices: ['Other'] },
+  ]
+  it('phase is exact-match; all = no-op', () => {
+    expect(filterProposals(data, { phase: 'Phase 3' })).toHaveLength(1)
+    expect(filterProposals(data, { phase: 'all' })).toHaveLength(3)
+  })
+  it('fundingStatus exact-match', () => {
+    expect(filterProposals(data, { fundingStatus: 'Funded' })).toHaveLength(2)
+  })
+  it('approvalFundingStatus exact-match (null rows never match a value)', () => {
+    expect(filterProposals(data, { approvalFundingStatus: 'Funded' })).toHaveLength(1)
+    expect(filterProposals(data, { approvalFundingStatus: 'Not Funded' })).toHaveLength(1)
+  })
+  it('resources (requested): proposal matches if ANY selected resource is in its list', () => {
+    expect(filterProposals(data, { resources: ['Single IRB'] })).toHaveLength(2)
+    expect(filterProposals(data, { resources: ['Recruitment Plan'] })).toHaveLength(2)
+    expect(filterProposals(data, { resources: ['Single IRB', 'Recruitment Plan'] })).toHaveLength(3)
+  })
+  it('resources honors resourceMode=approved', () => {
+    expect(filterProposals(data, { resources: ['Single IRB'], resourceMode: 'approved' })).toHaveLength(1)
+    expect(filterProposals(data, { resources: ['Other'], resourceMode: 'approved' })).toHaveLength(1)
+  })
+  it('empty resources list is a no-op', () => {
+    expect(filterProposals(data, { resources: [] })).toHaveLength(3)
+  })
+  it('combines an extra dim with a core filter (AND)', () => {
+    expect(filterProposals(data, { fundingStatus: 'Funded', phase: 'Phase 3' })).toHaveLength(1)
   })
 })
