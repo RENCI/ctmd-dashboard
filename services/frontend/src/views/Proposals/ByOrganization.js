@@ -68,7 +68,7 @@ export const ProposalsByOrganization = props => {
                 <Grid item xs={ 12 }>
                     <Card ref={ chartRef }>
                         <CardHeader action={
-                            <>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                                 <span data-export-ignore="true">
                                     <ChartOptions
                                         sortingSelectionHandler={ handleSelectGraphSorting } currentSorting={ chartSorting }
@@ -77,7 +77,7 @@ export const ProposalsByOrganization = props => {
                                     />
                                 </span>
                                 <ChartExportButton targetRef={ chartRef } filename="proposals-by-organization" />
-                            </>
+                            </div>
                         } />
                         <CardContent>
                             {
