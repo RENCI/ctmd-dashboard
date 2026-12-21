@@ -3,7 +3,7 @@ import { StoreContext } from '../../contexts/StoreContext'
 import { Title } from '../../components/Typography'
 import { BrowseMenu, ChartOptions } from '../../components/Menus'
 import { Grid, Card, CardHeader, CardContent } from '@material-ui/core'
-import { ProposalsPieChart, ProposalsBarChart } from '../../components/Charts'
+import { ProposalsPieChart, ProposalsBarChart, ChartExportButton } from '../../components/Charts'
 import { CircularLoader } from '../../components/Progress/Progress'
 import { ProposalsTable } from '../../components/Tables'
 import { SettingsContext } from '../../contexts/SettingsContext'
@@ -20,6 +20,7 @@ export const ProposalsByResourcesRequested = props => {
     const [chartSorting, setChartSorting] = useState('alpha')
     const [hideEmptyGroups, setHideEmptyGroups] = useState(settings.charts.hideEmptyGroups)
     const tableRef = useRef(null)
+    const chartRef = useRef(null)
     
     useEffect(() => {
         if (proposals && store.services) {
@@ -68,13 +69,18 @@ export const ProposalsByResourcesRequested = props => {
             <Grid container spacing="4">
 
                 <Grid item xs={ 12 }>
-                    <Card>
+                    <Card ref={ chartRef }>
                         <CardHeader action={
-                            <ChartOptions
-                                sortingSelectionHandler={ handleSelectGraphSorting } currentSorting={ chartSorting }
-                                typeSelectionHandler={ handleSelectGraphType } currentType={ chartType }
-                                toggleHideEmptyGroupsHandler={ handleToggleHideEmptyGroups } hideEmptyGroups={ hideEmptyGroups }
-                            />
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                                <span data-export-ignore="true">
+                                    <ChartOptions
+                                        sortingSelectionHandler={ handleSelectGraphSorting } currentSorting={ chartSorting }
+                                        typeSelectionHandler={ handleSelectGraphType } currentType={ chartType }
+                                        toggleHideEmptyGroupsHandler={ handleToggleHideEmptyGroups } hideEmptyGroups={ hideEmptyGroups }
+                                    />
+                                </span>
+                                <ChartExportButton targetRef={ chartRef } filename="proposals-by-resources-requested" />
+                            </div>
                         } />
                         <CardContent>
                             {

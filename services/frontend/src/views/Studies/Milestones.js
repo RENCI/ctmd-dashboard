@@ -1,7 +1,7 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Box, Card, CardHeader, CardContent, Grid, List, ListItem, ListItemText } from '@material-ui/core'
 import { Subsubheading, Caption, Paragraph } from '../../components/Typography'
-import { EnrollmentPieChart, SitesActivationPieChart } from '../../components/Charts'
+import { EnrollmentPieChart, SitesActivationPieChart, ChartExportButton } from '../../components/Charts'
 import { formatDate } from '../../utils'
 import { isSiteActive } from '../../utils/sites'
 
@@ -22,6 +22,7 @@ export const Milestones = ({ sites, sitesCount, enrollmentGoal, enrollmentData }
   const [firstPatientEnrolled, setFirstPatientEnrolled] = useState()
   const [siteActivationPercentages, setSiteActivationPercentages] = useState([null, null, null, null])
   const [patientEnrollmentPercentages, setPatientEnrollmentPercentages] = useState([null, null, null, null])
+  const cardRef = useRef(null)
 
   const earliestDate = property => {
     const reducer = (earliestDate, date) => (date < new Date(earliestDate) ? date : earliestDate)
@@ -113,8 +114,8 @@ export const Milestones = ({ sites, sitesCount, enrollmentGoal, enrollmentData }
   }, [])
 
   return (
-    <Card style={{ height: '100%' }}>
-      <CardHeader title="Milestones" />
+    <Card style={{ height: '100%' }} ref={ cardRef }>
+      <CardHeader title="Milestones" action={ <ChartExportButton targetRef={ cardRef } filename="study-milestones" /> } />
         <Grid container style={{ height: '100%' }}>
           <Grid item xs={6} style={{ borderRight: '1px solid #ddd' }}>
             <CardContent>

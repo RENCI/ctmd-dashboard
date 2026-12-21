@@ -1,3 +1,4 @@
+export * from './ChartExportButton'
 export * from './EnrollmentPie'
 export * from './ProposalsBar'
 export * from './ProposalsPie'

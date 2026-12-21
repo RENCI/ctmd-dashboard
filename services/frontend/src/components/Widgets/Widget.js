@@ -1,9 +1,9 @@
 import React, { Fragment, useState, useRef } from 'react'
 import { makeStyles } from '@material-ui/styles'
-import { Card, CardHeader, CardActions, IconButton, CardContent, Dialog, DialogTitle, DialogContent, Tooltip } from '@material-ui/core'
-import { Info as InfoIcon, GetApp as GetAppIcon } from '@material-ui/icons'
+import { Card, CardHeader, CardActions, IconButton, CardContent, Dialog, DialogTitle, DialogContent } from '@material-ui/core'
+import { Info as InfoIcon } from '@material-ui/icons'
 import { Paragraph } from '../Typography'
-import { exportNodeAsPng } from '../../utils/exportImage'
+import { ChartExportButton } from '../Charts/ChartExportButton'
 
 const useStyles = makeStyles(theme => ({
     cardActions: {
@@ -34,42 +34,20 @@ const useStyles = makeStyles(theme => ({
 export const Widget = props => {
     const { title, subtitle, action, info, footer, exportFilename, children } = props
     const [infoOpen, setInfoOpen] = useState(false)
-    const [exporting, setExporting] = useState(false)
     const cardRef = useRef(null)
     const classes = useStyles()
 
     const handleClickOpen = () => setInfoOpen(true)
     const handleClose = () => setInfoOpen(false)
 
-    const handleExport = async () => {
-        setExporting(true)
-        try {
-            await exportNodeAsPng(cardRef.current, exportFilename)
-        } catch (error) {
-            console.error('Chart export failed:', error)
-        } finally {
-            setExporting(false)
-        }
-    }
+    const exportButton = exportFilename
+        ? <ChartExportButton targetRef={ cardRef } filename={ exportFilename } className={ classes.exportButton } />
+        : null
 
-    const exportButton = exportFilename ? (
-        <Tooltip title="Export image (PNG)">
-            <span data-export-ignore="true">
-                <IconButton
-                    aria-label="Export image"
-                    data-export-ignore="true"
-                    className={ classes.exportButton }
-                    onClick={ handleExport }
-                    disabled={ exporting }
-                >
-                    <GetAppIcon />
-                </IconButton>
-            </span>
-        </Tooltip>
-    ) : null
-
+    // The whole card is rasterized on export, so the header's interactive controls are
+    // wrapped in data-export-ignore to keep them out of the image (the export button too).
     const headerAction = (action || exportButton)
-        ? <Fragment>{ action }{ exportButton }</Fragment>
+        ? <Fragment>{ action ? <span data-export-ignore="true">{ action }</span> : null }{ exportButton }</Fragment>
         : undefined
 
     return (

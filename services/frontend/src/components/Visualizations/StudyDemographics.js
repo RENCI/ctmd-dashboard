@@ -44,7 +44,7 @@ export const StudyDemographics = ({ demographics }) => {
 
   return (
     <Box>
-      <Grid container spacing={ 2 } alignItems="center" justify="space-between">
+      <Grid container spacing={ 2 } alignItems="center" justify="space-between" data-export-ignore="true">
         <Grid item>
           <ToggleButtonGroup
             value={ axis }

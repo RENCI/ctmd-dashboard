@@ -64,6 +64,7 @@ export const ProposalsCalendar = props => {
     return (
         <Widget
             title={ `Submissions in ${ year }` }
+            exportFilename={ `submissions-${ year }` }
             subtitle={ `${ count } Submissions` }
             action={
                 <Fragment>

@@ -153,6 +153,7 @@ export const DayStats = props => {
     return (
         <Widget
             title="Timeline Metrics"
+            exportFilename="timeline-metrics"
             subtitle={ `These metrics include proposals submitted ${ formatDate(filterDate) } and after to reflect new workflow timelines` }
             info="These graphs show the number of days (weekday or calendar) between notable points over the proposal-to-grant submission lifespan&mdash;from the time of proposal submission to initial contact, to kick-off meeting, to PAT approval, and to grant submission, and from time of PAT approval to grant submission."
             action={
